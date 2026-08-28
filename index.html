@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MUSIC PLAYER — TAKE YOUR TIME</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- background layers -->
+  <div class="bg bg-white"></div>
+  <div class="bg bg-red"></div>
+  <div class="bg bg-dots"></div>
+  <div class="bg bg-stripes"></div>
+  <svg class="decor d1" viewBox="0 0 100 100"><polygon class="star-fill"/></svg>
+  <svg class="decor d2" viewBox="0 0 100 100"><polygon class="star-fill"/></svg>
+
+  <!-- brand -->
+  <div class="brand">
+    <span class="logo-tag">P5R // MUSIC</span>
+    <span class="brand-sub">TAKE YOUR TIME</span>
+  </div>
+
+  <div class="stage">
+
+    <!-- ============ NOW PLAYING ============ -->
+    <section class="player">
+      <div class="np-tag">
+        <span class="np-label">NOW PLAYING</span>
+        <svg viewBox="0 0 100 100"><polygon class="star-fill"/></svg>
+      </div>
+      <div class="np-index" id="npIndex">TRACK --</div>
+      <h1 class="np-title" id="npTitle">TAKE YOUR TIME</h1>
+      <div class="np-artist" id="npArtist">DROP AUDIO FILES ANYWHERE TO BEGIN</div>
+
+      <div class="viz-wrap"><canvas id="viz"></canvas></div>
+
+      <div class="seek" id="seek">
+        <div class="seek-rail"></div>
+        <div class="seek-fill" id="seekFill"></div>
+        <div class="seek-head" id="seekHead"></div>
+      </div>
+      <div class="times"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
+
+      <div class="controls">
+        <button class="ctrl-btn" id="btnPrev" title="Previous track">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 6l-8.5 6L18 18V6z"/><rect x="4.5" y="6" width="2.6" height="12"/></svg>
+        </button>
+        <button class="ctrl-btn big" id="btnPlay" title="Play / Pause  (Space)">
+          <svg class="ico-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="ico-pause hidden" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+        </button>
+        <button class="ctrl-btn" id="btnNext" title="Next track">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6l8.5 6L6 18V6z"/><rect x="16.9" y="6" width="2.6" height="12"/></svg>
+        </button>
+
+        <button class="ctrl-btn small toggle" id="btnShuffle" title="Shuffle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square">
+            <path d="M3 7h4l10 10h4m0 0-3-3m3 3-3 3M3 17h4l2.6-2.6M13.4 9.6 17 7h4m0 0-3-3m3 3-3 3"/>
+          </svg>
+        </button>
+        <button class="ctrl-btn small toggle" id="btnRepeat" title="Repeat: off / all / one">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square">
+            <path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/>
+            <path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>
+          </svg>
+        </button>
+
+        <div class="vol">
+          <button class="vol-ico" id="volBtn" title="Mute / Unmute">
+            <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
+              <path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+          </button>
+          <div class="vol-bar" id="volBar"><div class="vol-fill" id="volFill"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PLAYLIST ============ -->
+    <aside class="pl">
+      <header class="pl-head">
+        <h2>PLAYLIST<div class="zigbar" id="zigbar"></div></h2>
+        <div class="pl-tools">
+          <span class="pl-count" id="plCount">0 TRACKS</span>
+          <button class="mini-btn" id="btnAdd">+ ADD FILES</button>
+          <button class="mini-btn ghost" id="btnClear">CLEAR</button>
+        </div>
+      </header>
+
+      <div class="pl-scroll">
+        <div class="pl-inner" id="plInner">
+          <ul class="pl-list" id="plList" style="display:contents"></ul>
+          <div class="pl-empty" id="plEmpty">
+            <svg viewBox="0 0 100 100"><polygon class="star-fill"/></svg>
+            <h3>NO TRACKS LOADED</h3>
+            <p>DROP AUDIO FILES ANYWHERE — OR HIT "+ ADD FILES"</p>
+          </div>
+          <!-- flashing red/cyan selector -->
+          <svg class="selector" id="selector" viewBox="0 0 100 50" preserveAspectRatio="none">
+            <polygon class="sel-red" points="10,20 80,20 80,30 20,30"/>
+            <polygon class="sel-cyan" points="30,10 90,30 100,35 20,50"/>
+          </svg>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="corner">
+    <svg viewBox="0 0 100 100"><polygon class="star-fill"/></svg>
+    RUNS 100% LOCAL
+  </div>
+
+  <!-- drag & drop overlay -->
+  <div id="dropZone">
+    <div class="dz-box">
+      <svg class="dz-star" viewBox="0 0 100 100"><polygon class="star-fill"/></svg>
+      <span class="dz-kick">DROP 'EM.</span>
+      <span class="dz-sub">FILES JOIN THE PLAYLIST</span>
+    </div>
+  </div>
+
+  <!-- all-out attack wipe -->
+  <div id="wipe">
+    <div class="wp red"></div>
+    <div class="wp black"></div>
+    <svg class="wp-star" viewBox="0 0 100 100"><polygon class="star-fill"/></svg>
+    <div class="wp-center">
+      <span class="wp-kicker" id="wpKicker">NOW PLAYING</span>
+      <span class="wp-title" id="wpTitle"></span>
+    </div>
+  </div>
+
+  <div id="toasts"></div>
+  <input type="file" id="fileInput" accept="audio/*" multiple hidden>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
